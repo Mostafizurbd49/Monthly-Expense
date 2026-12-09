@@ -22,7 +22,8 @@ export function getPool() {
 export async function ensureSchema() {
   if (!schemaPromise) {
     schemaPromise = getPool()
-      .query(`
+      .query(
+        `
         CREATE TABLE IF NOT EXISTS users (
           id BIGSERIAL PRIMARY KEY,
           username TEXT UNIQUE NOT NULL,
@@ -39,7 +40,8 @@ export async function ensureSchema() {
           data TEXT NOT NULL
         );
         CREATE INDEX IF NOT EXISTS ix_rec ON records(user_id, kind);
-      `)
+      `,
+      )
       .then(() => undefined)
       .catch((error) => {
         schemaPromise = undefined;

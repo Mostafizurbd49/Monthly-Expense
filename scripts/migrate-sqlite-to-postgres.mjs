@@ -11,15 +11,24 @@ import {
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sqlitePath = path.join(root, "data", "app.db");
 if (!process.env.DATABASE_URL) {
-  throw new Error("Set DATABASE_URL to the empty hosted PostgreSQL database first.");
+  throw new Error(
+    "Set DATABASE_URL to the empty hosted PostgreSQL database first.",
+  );
 }
 if (!fs.existsSync(sqlitePath)) {
   throw new Error(`Local SQLite database not found: ${sqlitePath}`);
 }
 
-const source = new Database(sqlitePath, { readonly: true, fileMustExist: true });
-const users = source.prepare("SELECT id,username,name,hash,role,active FROM users").all();
-const records = source.prepare("SELECT id,user_id,kind,date,data FROM records").all();
+const source = new Database(sqlitePath, {
+  readonly: true,
+  fileMustExist: true,
+});
+const users = source
+  .prepare("SELECT id,username,name,hash,role,active FROM users")
+  .all();
+const records = source
+  .prepare("SELECT id,user_id,kind,date,data FROM records")
+  .all();
 if (!users.length) {
   source.close();
   throw new Error("The local SQLite database has no users to migrate.");
@@ -44,7 +53,14 @@ try {
     for (const user of users) {
       await client.query(
         "INSERT INTO users(id,username,name,hash,role,active) VALUES($1,$2,$3,$4,$5,$6)",
-        [user.id, user.username, user.name, user.hash, user.role, user.active ? 1 : 0],
+        [
+          user.id,
+          user.username,
+          user.name,
+          user.hash,
+          user.role,
+          user.active ? 1 : 0,
+        ],
       );
     }
     for (const record of records) {
