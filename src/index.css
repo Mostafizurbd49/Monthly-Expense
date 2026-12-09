@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", "Hind Siliguri", system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-brand: #0f766e;
+  --color-pos: #059669;
+  --color-neg: #dc2626;
+}
+:root { --bg: #f3f5f7; --card: #ffffff; --ink: #0f172a; --mute: #64748b; --line: #e2e8f0; }
+.dark { --bg: #0b1220; --card: #121c30; --ink: #e5e9f0; --mute: #94a3b8; --line: #22304a; }
+body { @apply bg-bg text-ink font-sans antialiased; }
+input, select { @apply w-full rounded-lg border border-line bg-card px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-brand; }
