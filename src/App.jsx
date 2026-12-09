@@ -70,6 +70,7 @@ const ghost = "rounded-lg border border-line px-3 py-2 text-sm hover:bg-bg";
 function Login({ onIn }) {
   const [u, setU] = useState(""),
     [p, setP] = useState(""),
+    [showPassword, setShowPassword] = useState(false),
     [err, setErr] = useState("");
   const go = async (e) => {
     e.preventDefault();
@@ -97,12 +98,27 @@ function Login({ onIn }) {
           onChange={(e) => setU(e.target.value)}
           autoFocus
         />
-        <input
-          placeholder="Password"
-          type="password"
-          value={p}
-          onChange={(e) => setP(e.target.value)}
-        />
+        <div className="relative">
+          <input
+            id="login-password"
+            placeholder="Password"
+            type={showPassword ? "text" : "password"}
+            className="pr-16"
+            value={p}
+            onChange={(e) => setP(e.target.value)}
+            autoComplete="current-password"
+          />
+          <button
+            type="button"
+            className="absolute inset-y-0 right-0 px-3 text-sm font-medium text-brand hover:underline"
+            aria-label={showPassword ? "Hide password" : "Show password"}
+            aria-pressed={showPassword}
+            aria-controls="login-password"
+            onClick={() => setShowPassword((shown) => !shown)}
+          >
+            {showPassword ? "Hide" : "Show"}
+          </button>
+        </div>
         {err && <p className="text-sm text-neg">{err}</p>}
         <button className={btn + " w-full"}>Log in</button>
       </form>
